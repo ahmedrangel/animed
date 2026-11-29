@@ -11,8 +11,8 @@ const { id, slug } = params;
 const anime = ref<Anime>();
 const recommendations = ref<AnimePreviewList>();
 const themes = ref<AnimeThemes | null>();
-const openings = ref<AnimeThemeObject[]>();
-const endings = ref<AnimeThemeObject[]>();
+const openings = ref<AnimeThemeObject[]>([]);
+const endings = ref<AnimeThemeObject[]>([]);
 const moreThemes = ref(false);
 const genres = ref<string[]>([]);
 const seoDescription = ref<string>();
@@ -124,8 +124,8 @@ onMounted(async () => {
   }
 
   themes.value = anime.value.idMal ? await getAnimeThemes(anime.value.idMal) : null;
-  openings.value = themes.value?.opening_themes.slice(0, 10);
-  endings.value = themes.value?.ending_themes.slice(0, 10);
+  if (themes.value?.opening_themes?.length) openings.value = themes.value?.opening_themes?.slice(0, 10);
+  if (themes.value?.ending_themes?.length) endings.value = themes.value?.ending_themes?.slice(0, 10);
 });
 
 useSeoMeta({
@@ -149,8 +149,8 @@ useHead({
 
 const toggleMoreThemes = () => {
   moreThemes.value = !moreThemes.value;
-  openings.value = moreThemes.value && themes ? themes.value?.opening_themes : openings.value?.slice(0, 10);
-  endings.value = moreThemes.value && themes ? themes.value?.ending_themes : endings.value?.slice(0, 10);
+  openings.value = moreThemes.value && themes ? themes.value?.opening_themes || [] : openings.value?.slice(0, 10);
+  endings.value = moreThemes.value && themes ? themes.value?.ending_themes || [] : endings.value?.slice(0, 10);
 };
 
 const fixTheme = (text: string) => {
@@ -333,7 +333,7 @@ const getThemeURL = (text: string) => {
                         </template>
                       </ol>
                     </div>
-                    <NuxtLink v-if="themes && (themes?.opening_themes.length > 10 || themes?.ending_themes.length > 10)" class="ms-auto" role="button" @click="toggleMoreThemes()">
+                    <NuxtLink v-if="themes && (themes?.opening_themes?.length > 10 || themes?.ending_themes?.length > 10)" class="ms-auto" role="button" @click="toggleMoreThemes()">
                       <div class="d-flex align-items-center gap-1">
                         <Icon v-if="!moreThemes" name="lucide:chevron-down" />
                         <Icon v-else name="lucide:chevron-up" />
