@@ -156,6 +156,10 @@ const toggleMoreThemes = () => {
 const fixTheme = (text: string) => {
   return text.replace(/"/g, "").replace(/#(\d+|\w+): /g, "");
 };
+
+const getThemeURL = (text: string) => {
+  return withQuery('https://www.youtube.com/results', { search_query: fixTheme(text).replace(/\(eps.*?\)/g, '').trim() });
+};
 </script>
 
 <template>
@@ -307,9 +311,9 @@ const fixTheme = (text: string) => {
                       <h2 class="mb-2">Openings:</h2>
                       <hr>
                       <ol class="small mb-0" data-aos="fade-in">
-                        <template v-for="(op, i) of openings" :key="i">
+                        <template v-for="(op, i) in openings" :key="i">
                         <li class="mb-2">
-                          <NuxtLink :to="withQuery('https://www.youtube.com/results', { search_query: fixTheme(op.text).replace(/\(eps.*?\)/g, '').trim() })" target="_blank">
+                          <NuxtLink :to="getThemeURL(op.text)" target="_blank">
                             <h6 class="mb-0 fw-light">{{ fixTheme(op.text) }}</h6>
                           </NuxtLink>
                         </li>
@@ -322,7 +326,7 @@ const fixTheme = (text: string) => {
                       <ol class="small mb-0" data-aos="fade-in">
                         <template v-for="(en, i) of endings" :key="i">
                         <li class="mb-2">
-                          <NuxtLink :to="withQuery('https://www.youtube.com/results', { search_query: fixTheme(en.text).replace(/\(eps.*?\)/g, '').trim() })" target="_blank">
+                          <NuxtLink :to="getThemeURL(en.text)" target="_blank">
                             <h6 class="mb-0 fw-light">{{ fixTheme(en.text) }}</h6>
                           </NuxtLink>
                         </li>
