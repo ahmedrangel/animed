@@ -71,10 +71,13 @@ export default defineNuxtConfig({
     myanimelist: {
       clientId: ""
     },
+    appSecret: "",
     session: {
-      password: "",
       maxAge: 60 * 60 * 24 * 30 // 30 days
     }
+  },
+  build: {
+    transpile: ["@vuepic/vue-datepicker"]
   },
   routeRules: {
     "/*/**": { appMiddleware: "setup-profile" },

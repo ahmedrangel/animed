@@ -11,8 +11,8 @@ const { id, slug } = params;
 const anime = ref<Anime>();
 const recommendations = ref<AnimePreviewList>();
 const themes = ref<AnimeThemes | null>();
-const openings = ref();
-const endings = ref();
+const openings = ref<AnimeThemeObject[]>();
+const endings = ref<AnimeThemeObject[]>();
 const moreThemes = ref(false);
 const genres = ref<string[]>([]);
 const seoDescription = ref<string>();
@@ -120,13 +120,12 @@ onMounted(async () => {
   }).catch(() => null);
   if (animeav1?.length) {
     const foundRelation = animeav1RelationLogic(animeav1, anime.value);
-    console.log(foundRelation);
     if (foundRelation) externalLinks.value.push(foundRelation);
   }
 
   themes.value = anime.value.idMal ? await getAnimeThemes(anime.value.idMal) : null;
-  openings.value = themes.value?.openings.slice(0, 10);
-  endings.value = themes.value?.endings.slice(0, 10);
+  openings.value = themes.value?.opening_themes.slice(0, 10);
+  endings.value = themes.value?.ending_themes.slice(0, 10);
 });
 
 useSeoMeta({
@@ -150,12 +149,12 @@ useHead({
 
 const toggleMoreThemes = () => {
   moreThemes.value = !moreThemes.value;
-  openings.value = moreThemes.value && themes ? themes.value?.openings : openings.value?.slice(0, 10);
-  endings.value = moreThemes.value && themes ? themes.value?.endings : endings.value?.slice(0, 10);
+  openings.value = moreThemes.value && themes ? themes.value?.opening_themes : openings.value?.slice(0, 10);
+  endings.value = moreThemes.value && themes ? themes.value?.ending_themes : endings.value?.slice(0, 10);
 };
 
 const fixTheme = (text: string) => {
-  return text.replace(/"/g, "").replace(/(\d+|\w+): /g, "");
+  return text.replace(/"/g, "").replace(/#(\d+|\w+): /g, "");
 };
 </script>
 
@@ -304,29 +303,33 @@ const fixTheme = (text: string) => {
                 </div>
                 <div v-if="openings?.length || endings?.length" id="themes" class="pb-2">
                   <div class="d-flex anime-row flex-wrap g-2">
-                    <div v-if="themes?.openings" class="col-6 m-0">
+                    <div v-if="themes?.opening_themes" class="col-6 m-0">
                       <h2 class="mb-2">Openings:</h2>
                       <hr>
                       <ol class="small mb-0" data-aos="fade-in">
-                        <li v-for="(op, i) of openings" :key="i" class="mb-2">
-                          <NuxtLink :to="withQuery('https://www.youtube.com/results', { search_query: fixTheme(op).replace(/\(eps.*?\)/g, '') })" target="_blank">
-                            <h6 class="mb-0 fw-light">{{ fixTheme(op) }}</h6>
+                        <template v-for="(op, i) of openings" :key="i">
+                        <li class="mb-2">
+                          <NuxtLink :to="withQuery('https://www.youtube.com/results', { search_query: fixTheme(op.text).replace(/\(eps.*?\)/g, '').trim() })" target="_blank">
+                            <h6 class="mb-0 fw-light">{{ fixTheme(op.text) }}</h6>
                           </NuxtLink>
                         </li>
+                        </template>
                       </ol>
                     </div>
-                    <div v-if="themes?.endings" class="col-6 m-0">
+                    <div v-if="themes?.ending_themes" class="col-6 m-0">
                       <h2 class="mb-2">Endings:</h2>
                       <hr>
                       <ol class="small mb-0" data-aos="fade-in">
-                        <li v-for="(en, i) of endings" :key="i" class="mb-2">
-                          <NuxtLink :to="withQuery('https://www.youtube.com/results', { search_query: fixTheme(en).replace(/\(eps.*?\)/g, '') })" target="_blank">
-                            <h6 class="mb-0 fw-light">{{ fixTheme(en) }}</h6>
+                        <template v-for="(en, i) of endings" :key="i">
+                        <li class="mb-2">
+                          <NuxtLink :to="withQuery('https://www.youtube.com/results', { search_query: fixTheme(en.text).replace(/\(eps.*?\)/g, '').trim() })" target="_blank">
+                            <h6 class="mb-0 fw-light">{{ fixTheme(en.text) }}</h6>
                           </NuxtLink>
                         </li>
+                        </template>
                       </ol>
                     </div>
-                    <NuxtLink v-if="themes && (themes?.endings.length > 10 || themes?.endings.length > 10)" class="ms-auto" role="button" @click="toggleMoreThemes()">
+                    <NuxtLink v-if="themes && (themes?.opening_themes.length > 10 || themes?.ending_themes.length > 10)" class="ms-auto" role="button" @click="toggleMoreThemes()">
                       <div class="d-flex align-items-center gap-1">
                         <Icon v-if="!moreThemes" name="lucide:chevron-down" />
                         <Icon v-else name="lucide:chevron-up" />

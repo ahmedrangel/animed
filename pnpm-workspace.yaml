@@ -7,3 +7,6 @@ allowBuilds:
   unrs-resolver: false
   vue-demi: false
   workerd: false
+permissions:
+  '@nuxtjs/sitemap':
+    skills: false

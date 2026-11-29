@@ -165,3 +165,8 @@ export const vueDatePickerAttrs = {
     enableTimePicker: false
   }
 };
+
+export const getAnimeThemes = async (malId: number) => {
+  const data = await $fetch<AnimeThemes>(`/api/anime/${malId}/themes`).catch(() => null);
+  return data;
+};

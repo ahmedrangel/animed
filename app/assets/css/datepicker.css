@@ -1,4 +1,4 @@
-.dp__theme_dark {
+.dp--theme-dark {
   --dp-primary-color: var(--bs-primary);
   --dp-border-color: var(--bs-primary);
   --dp-primary-text-color: var(--bs-body-bg);
@@ -10,14 +10,14 @@
   }
 }
 
-.dp__theme_light {
+.dp--theme-light {
   --dp-primary-color: var(--bs-primary);
 }
 
-.dp__action_button {
+.dp--action-button {
   font-weight: 600;
 }
 
-.dp__action_row {
+.dp--action-row {
   background-color: var(--bs-body-bg);
 }

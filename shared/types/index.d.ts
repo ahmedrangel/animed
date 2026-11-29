@@ -143,9 +143,15 @@ declare global {
     slug?: string;
   }
 
+  interface AnimeThemeObject {
+    id: number;
+    anime_id: number;
+    text: string;
+  }
+
   interface AnimeThemes {
-    openings: string[];
-    endings: string[];
+    opening_themes: AnimeThemeObject[];
+    ending_themes: AnimeThemeObject[];
   }
 
   interface AnimeList {
