@@ -21,28 +21,29 @@
     "lint": "pnpm run lint:eslint && pnpm run lint:stylelint",
     "lint:eslint": "eslint --fix --config .config/eslint.mjs",
     "lint:stylelint": "stylelint \"**/*.css\" --fix --config .config/stylelint.json",
-    "db:migrate": "drizzle-kit generate --config=.config/drizzle.ts"
+    "db:migrate": "drizzle-kit generate --config=.config/drizzle.ts",
+    "test:types": "tsc --noEmit"
   },
   "devDependencies": {
     "@iconify-json/line-md": "^1.2.16",
-    "@iconify-json/lucide": "^1.2.162",
+    "@iconify-json/lucide": "^1.2.165",
     "@iconify-json/ph": "^1.2.2",
-    "@iconify-json/simple-icons": "^1.2.105",
+    "@iconify-json/simple-icons": "^1.2.106",
     "@libsql/client": "^0.18.0",
     "@nuxt/eslint": "^1.17.0",
     "@nuxt/fonts": "^1.2.2",
-    "@nuxt/icon": "^2.6.4",
+    "@nuxt/icon": "^2.6.5",
     "@nuxt/scripts": "^1.3.15",
-    "@nuxthub/core": "^0.10.13",
-    "@nuxtjs/color-mode": "^4.1.0",
-    "@nuxtjs/sitemap": "^9.2.0",
+    "@nuxthub/core": "^0.10.15",
+    "@nuxtjs/color-mode": "^4.2.0",
+    "@nuxtjs/sitemap": "^9.3.0",
     "@types/bootstrap": "^5.2.11",
     "@types/node": "^26.6.11",
-    "@vue/compiler-sfc": "^3.5.46",
+    "@vue/compiler-sfc": "^3.5.47",
     "@vuepic/vue-datepicker": "^14.1.0",
     "@vueuse/nuxt": "^15.1.0",
     "@yeger/vue-masonry-wall": "^6.1.5",
-    "animeav1-scraper": "^0.4.2",
+    "animeav1-scraper": "^0.4.3",
     "cheerio": "^1.2.0",
     "date-fns": "^4.4.0",
     "drizzle-kit": "^0.31.11",
@@ -50,17 +51,17 @@
     "eslint": "10.16.0",
     "gql-payload": "^2.1.0",
     "nuxt": "4.7.1",
-    "stylelint": "^18.1.0",
+    "stylelint": "^18.2.0",
     "stylelint-config-standard": "^41.1.0",
     "typescript": "^6.0.3",
-    "wrangler": "^4.169.1"
+    "wrangler": "^4.172.1"
   },
   "dependencies": {
     "bootstrap": "^5.3.9",
     "idb-keyval": "^6.3.0",
     "nuxt-aos": "^1.2.6",
-    "nuxt-auth-utils": "0.6.2",
+    "nuxt-auth-utils": "0.6.4",
     "nuxt-ripple": "^0.0.8"
   },
-  "packageManager": "pnpm@12.23.0"
+  "packageManager": "pnpm@12.28.0"
 }
