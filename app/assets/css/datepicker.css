@@ -1,3 +1,5 @@
+/* stylelint-disable selector-class-pattern */
+
 .dp--theme-dark {
   --dp-primary-color: var(--bs-primary);
   --dp-border-color: var(--bs-primary);
