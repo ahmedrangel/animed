@@ -2,7 +2,7 @@
 const { params } = useRoute("p-id-slug");
 const { id, slug } = params;
 
-const character = ref<any>();
+const character = ref<CharacterInfo>();
 const seoTitle = ref<string>(SITE.name);
 const seoDescription = ref<string>();
 const seoImage = ref<string>();

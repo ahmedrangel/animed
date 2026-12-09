@@ -57,14 +57,14 @@ export const getAnimeInfo = async (options?: QueryOptions): Promise<Anime | unde
     body: queryAnime(options),
     cacheKey: `anime:${options?.id}`
   });
-  const response = data.Media as Anime;
+  const response = data.Media;
   const slug = fixSlug(response?.title?.romaji);
-  response.slug = slug;
 
   if (options?.slug && options.slug.toLowerCase() !== slug) {
     return;
   }
 
+  response.slug = slug;
   return response;
 };
 
@@ -141,7 +141,7 @@ export const getAnimeCharacters = async (options?: QueryOptions): Promise<Anime 
     body: queryAnimeCharacters(options)
   });
 
-  const response = data.Media as Anime;
+  const response = data.Media;
   const slug = fixSlug(response?.title?.romaji);
 
   if (options?.slug && options.slug.toLowerCase() !== slug) {
@@ -155,7 +155,7 @@ export const getAnimeEpisodes = async (options?: QueryOptions): Promise<Anime | 
     body: queryAnimeEpisodes(options)
   });
 
-  const response = data.Media as Anime;
+  const response = data.Media;
 
   if (!response?.streamingEpisodes?.length) {
     return;
@@ -177,14 +177,14 @@ export const getStaff = async (options: { id: number, slug?: string }): Promise<
     cacheKey: `staff:${id}`
   });
 
-  const response = data.Staff as StaffInfo;
+  const response = data.Staff;
   const _slug = fixSlug(response.name.userPreferred!);
-  response.slug = _slug;
 
   if (options?.slug && options.slug.toLowerCase() !== _slug) {
     return;
   }
 
+  response.slug = _slug;
   return response;
 };
 
@@ -205,9 +205,9 @@ export const getSchedules = async (options: QueryOptions = {}, reqOptions?: Anil
   return data.Page;
 };
 
-export const getCharacter = async (options: QueryOptions): Promise<any | undefined> => {
+export const getCharacter = async (options: QueryOptions): Promise<CharacterInfo | undefined> => {
   const { id } = options;
-  const { data } = await callAnilistGQL<{ Character: any }>({
+  const { data } = await callAnilistGQL<{ Character: CharacterInfo }>({
     body: queryCharacter(options),
     cacheKey: `character:${id}`
   });
@@ -218,7 +218,8 @@ export const getCharacter = async (options: QueryOptions): Promise<any | undefin
     return;
   }
 
-  return data.Character;
+  response.slug = _slug;
+  return response;
 };
 
 export const getCharacterMedias = async (options: QueryOptions): Promise<any> => {

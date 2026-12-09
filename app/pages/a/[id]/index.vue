@@ -4,7 +4,7 @@ const { id } = params;
 
 onMounted(async () => {
   const anime = await getAnimeInfo({ id: Number(id) }).catch(() => null);
-  if (!anime) {
+  if (!anime?.slug) {
     throw createError({
       statusCode: 404,
       message: `Anime not found: '${id}'`,

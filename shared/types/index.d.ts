@@ -55,22 +55,27 @@ declare global {
     url: string;
   }
 
-  interface StaffInfo {
+  interface SharedEntityInfo {
     id: number;
     age?: number;
     bloodType?: string | null;
     dateOfBirth?: DateOptions;
-    dateOfDeath?: DateOptions;
     description?: string;
     gender?: string;
-    homeTown?: string;
     image: StaffImageOptions;
-    languageV2?: string;
     name: NameOptions;
-    primaryOccupations?: string[];
-    yearsActive?: number[];
     slug?: string;
   }
+
+  interface StaffInfo extends SharedEntityInfo {
+    dateOfDeath?: DateOptions;
+    homeTown?: string;
+    languageV2?: string;
+    primaryOccupations?: string[];
+    yearsActive?: number[];
+  }
+
+  type CharacterInfo = SharedEntityInfo;
 
   interface AnimeCharacters {
     pageInfo: PageInfo;
@@ -251,8 +256,6 @@ declare global {
     trending?: AnimeList;
     upcoming?: AnimeList;
   }
-
-  // TODO: Character profile types
 
   interface MyAnimeListWatchlist {
     node: {

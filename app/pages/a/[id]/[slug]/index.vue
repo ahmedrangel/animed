@@ -149,8 +149,8 @@ useHead({
 
 const toggleMoreThemes = () => {
   moreThemes.value = !moreThemes.value;
-  openings.value = moreThemes.value && themes ? themes.value?.opening_themes || [] : openings.value?.slice(0, 10);
-  endings.value = moreThemes.value && themes ? themes.value?.ending_themes || [] : endings.value?.slice(0, 10);
+  openings.value = moreThemes.value && themes.value ? themes.value?.opening_themes || [] : openings.value?.slice(0, 10);
+  endings.value = moreThemes.value && themes.value ? themes.value?.ending_themes || [] : endings.value?.slice(0, 10);
 };
 
 const fixTheme = (text: string) => {
@@ -158,7 +158,7 @@ const fixTheme = (text: string) => {
 };
 
 const getThemeURL = (text: string) => {
-  return withQuery('https://www.youtube.com/results', { search_query: fixTheme(text).replace(/\(eps.*?\)/g, '').trim() });
+  return withQuery("https://www.youtube.com/results", { search_query: fixTheme(text).replace(/\(eps.*?\)/g, "").trim() });
 };
 </script>
 
@@ -312,11 +312,11 @@ const getThemeURL = (text: string) => {
                       <hr>
                       <ol class="small mb-0" data-aos="fade-in">
                         <template v-for="(op, i) in openings" :key="i">
-                        <li class="mb-2">
-                          <NuxtLink :to="getThemeURL(op.text)" target="_blank">
-                            <h6 class="mb-0 fw-light">{{ fixTheme(op.text) }}</h6>
-                          </NuxtLink>
-                        </li>
+                          <li class="mb-2">
+                            <NuxtLink :to="getThemeURL(op.text)" target="_blank">
+                              <h6 class="mb-0 fw-light">{{ fixTheme(op.text) }}</h6>
+                            </NuxtLink>
+                          </li>
                         </template>
                       </ol>
                     </div>
@@ -325,11 +325,11 @@ const getThemeURL = (text: string) => {
                       <hr>
                       <ol class="small mb-0" data-aos="fade-in">
                         <template v-for="(en, i) of endings" :key="i">
-                        <li class="mb-2">
-                          <NuxtLink :to="getThemeURL(en.text)" target="_blank">
-                            <h6 class="mb-0 fw-light">{{ fixTheme(en.text) }}</h6>
-                          </NuxtLink>
-                        </li>
+                          <li class="mb-2">
+                            <NuxtLink :to="getThemeURL(en.text)" target="_blank">
+                              <h6 class="mb-0 fw-light">{{ fixTheme(en.text) }}</h6>
+                            </NuxtLink>
+                          </li>
                         </template>
                       </ol>
                     </div>

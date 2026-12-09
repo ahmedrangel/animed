@@ -1,4 +1,5 @@
-export const fixSlug = (name: string) => {
+export const fixSlug = (name?: string) => {
+  if (!name) return "";
   return name.replace(/ /g, "-")?.normalize("NFD").replace(/[^a-zA-Z0-9-]/g, "")?.toLowerCase();
 };
 

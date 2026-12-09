@@ -4,9 +4,9 @@ const { id } = params;
 
 onMounted(async () => {
   const character = await getCharacter({ id: Number(id) }).catch(() => null);
-  if (!character) {
+  if (!character?.slug) {
     throw createError({
-      statusCode: 404,
+      status: 404,
       message: `Character not found: '${id}'`,
       fatal: true
     });
