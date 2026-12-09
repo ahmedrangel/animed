@@ -11,7 +11,7 @@ export default defineEventHandler(async (event) => {
 
   if (!updated) {
     throw createError({
-      statusCode: 400,
+      status: 400,
       data: { success: false, message: "Failed to update to watchlist" }
     });
   }

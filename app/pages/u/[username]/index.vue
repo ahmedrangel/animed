@@ -14,7 +14,7 @@ if (!result.value && isMyPage) {
 
 if (!result.value && !isMyPage) {
   throw createError({
-    statusCode: 404,
+    status: 404,
     message: `User not found: ${username}`,
     fatal: true
   });

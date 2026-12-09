@@ -7,7 +7,7 @@ export default defineEventHandler(async (event) => {
   ).returning().get();
   if (!deleted) {
     throw createError({
-      statusCode: 400,
+      status: 400,
       data: { success: false, message: "Failed to delete item from watchlist" }
     });
   }

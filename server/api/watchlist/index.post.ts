@@ -14,7 +14,7 @@ export default defineEventHandler(async (event) => {
   }).onConflictDoNothing().returning().get();
   if (!watchList) {
     throw createError({
-      statusCode: 400,
+      status: 400,
       data: { success: false, message: "Failed to add to watchlist" }
     });
   }

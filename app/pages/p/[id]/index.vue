@@ -6,7 +6,7 @@ onMounted(async () => {
   const staff = await getStaff({ id: Number(id) });
   if (!staff) {
     throw createError({
-      statusCode: 404,
+      status: 404,
       message: `People not found: '${id}'`,
       fatal: true
     });

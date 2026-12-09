@@ -7,7 +7,7 @@ export default defineEventHandler(async (event) => {
     ...body,
     updatedAt: today
   }).where(and(eq(tables.users.id, user.id))).returning().get();
-  if (!updated) throw createError({ statusCode: 500, data: { success: false } });
+  if (!updated) throw createError({ status: 500, data: { success: false } });
   await setUserSession(event, { user: { ...user, ...updated } });
   return { success: true };
 });

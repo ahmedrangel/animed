@@ -4,7 +4,7 @@ export default defineEventHandler(async (event): Promise<Watchlist[]> => {
   const userId = params.userId || userSession?.user?.id || null;
   if (!userId) {
     throw createError({
-      statusCode: 401,
+      status: 401,
       message: "Must provide userId or be logged in",
       fatal: true
     });
@@ -33,7 +33,7 @@ export default defineEventHandler(async (event): Promise<Watchlist[]> => {
 
   if (!watchList) {
     throw createError({
-      statusCode: 404,
+      status: 404,
       message: `Watchlist not found: ${userId}`,
       fatal: true
     });

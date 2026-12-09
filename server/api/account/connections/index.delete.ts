@@ -6,7 +6,7 @@ export default defineEventHandler(async (event) => {
     .returning().get();
   if (!connection) {
     throw createError({
-      statusCode: 400,
+      status: 400,
       data: { success: false, message: "Failed to delete connection" }
     });
   }

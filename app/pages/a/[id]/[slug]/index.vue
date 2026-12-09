@@ -95,7 +95,7 @@ onMounted(async () => {
   anime.value = await getAnimeInfo({ id: Number(id), slug });
   if (!anime.value) {
     throw createError({
-      statusCode: 404,
+      status: 404,
       message: `Anime not found: '${slug}'`,
       fatal: true
     });

@@ -38,7 +38,7 @@ export default defineEventHandler(async (event) => {
   }
   if (!importedCount) {
     throw createError({
-      statusCode: 400,
+      status: 400,
       data: { success: false, message: "Failed to import watchlist" }
     });
   }

@@ -8,7 +8,7 @@ const exists = ((existsCategory || isAllCategories) && pageType) || null;
 
 if (!exists) {
   throw createError({
-    statusCode: 404,
+    status: 404,
     message: `Category not found: '${!pageType ? type : slug}'`,
     fatal: true
   });

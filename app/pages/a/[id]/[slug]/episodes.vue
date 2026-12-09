@@ -48,7 +48,7 @@ onMounted(async () => {
   anime.value = statedInfo.value?.streamingEpisodes ? statedInfo.value : await getAnimeEpisodes({ id: Number(id), slug });
   if (!anime.value) {
     throw createError({
-      statusCode: 404,
+      status: 404,
       message: `Anime episodes not found: '${slug}'`,
       fatal: true
     });

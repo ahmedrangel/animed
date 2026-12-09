@@ -8,7 +8,7 @@ const exists = categories.find(c => fixSlug(c.name) === slug) || null;
 
 if (!exists) {
   throw createError({
-    statusCode: 404,
+    status: 404,
     message: `Category not found: '${slug}'`,
     fatal: true
   });

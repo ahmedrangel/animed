@@ -12,7 +12,7 @@ onMounted(async () => {
   character.value = await getCharacter({ id: Number(id), slug });
   if (!character.value) {
     throw createError({
-      statusCode: 404,
+      status: 404,
       message: `Character not found: '${slug}'`,
       fatal: true
     });

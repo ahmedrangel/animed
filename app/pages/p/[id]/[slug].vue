@@ -12,7 +12,7 @@ onMounted(async () => {
   staff.value = await getStaff({ id: Number(id), slug });
   if (!staff.value) {
     throw createError({
-      statusCode: 404,
+      status: 404,
       message: `People not found: '${slug}'`,
       fatal: true
     });
