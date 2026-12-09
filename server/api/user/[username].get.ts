@@ -9,6 +9,6 @@ export default defineEventHandler(async (event) => {
     createdAt: tables.users.createdAt,
     updatedAt: tables.users.updatedAt
   }).from(tables.users).where(eq(sql`lower(${tables.users.username})`, username.toLowerCase())).get();
-  if (!user) throw createError({ status: 404, statusMessage: "User not found", fatal: true });
+  if (!user) throw createError({ status: 404, message: "User not found" });
   return user;
 });
