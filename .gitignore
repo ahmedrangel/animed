@@ -12,3 +12,4 @@ scripts/*.js
 
 .data
 .wrangler
+.github/modernize/.runtime/agent-hooks
