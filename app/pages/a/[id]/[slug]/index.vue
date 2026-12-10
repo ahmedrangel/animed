@@ -115,7 +115,8 @@ onMounted(async () => {
 
   const animeav1 = await $fetch("/api/animeav1", {
     query: {
-      search: anime.value?.title?.english || anime.value?.title?.native
+      search: anime.value?.title?.english || anime.value?.title?.native,
+      types: animeav1TypeFromFormat(anime.value?.format)
     }
   }).catch(() => null);
   if (animeav1?.length) {

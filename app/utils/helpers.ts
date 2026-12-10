@@ -115,16 +115,47 @@ export const distanceToNow = (date: number) => {
   });
 };
 
+const romanNumbers: Record<string, number> = {
+  i: 1,
+  ii: 2,
+  iii: 3,
+  iv: 4,
+  v: 5,
+  vi: 6,
+  vii: 7,
+  viii: 8,
+  ix: 9,
+  x: 10
+};
+
+const normalizeAnimeTitle = (title?: string): string => {
+  return (title || "")
+    .toLowerCase()
+    .replace(/\bseason\s*(\d+)\b/g, "$1")
+    .replace(/\b(i{1,3}|iv|v|vi{0,3}|ix|x)\b/g, match =>
+      romanNumbers[match]?.toString() ?? match
+    )
+    .replace(/[^\w]/g, "");
+};
+
+const slugify = (text?: string) => {
+  return (text || "").toLowerCase().replace(/\s+/g, "-");
+};
+
 export const animeav1RelationLogic = (av1arr: Animeav1Media[], anilistObj: Anime): AnimeExternalLinks | undefined => {
+  const englishTitle = normalizeAnimeTitle(anilistObj?.title?.english);
+  const romajiTitle = normalizeAnimeTitle(anilistObj?.title?.romaji);
   for (const av1 of av1arr) {
-    if (av1?.type === "TV Anime"
-      && (
-        av1?.slug?.replace("-tv", "") === anilistObj?.slug
-        || av1?.title?.toLowerCase()?.replace(/[^\w]/g, "") === anilistObj?.title?.english?.toLowerCase()?.replace(/[^\w]/g, "")
-        || av1?.title?.toLowerCase()?.replace(/[^\w]/g, "") === anilistObj?.title?.romaji?.toLowerCase()?.replace(/[^\w]/g, "")
-        || anilistObj?.title?.english?.toLowerCase()?.replace(/[^\w]/g, "").includes(av1?.title?.toLowerCase()?.replace(/[^\w]/g, ""))
-        || anilistObj?.title?.romaji?.toLowerCase()?.replace(/[^\w]/g, "").includes(av1?.title?.toLowerCase()?.replace(/[^\w]/g, ""))
-      )) {
+    const av1Title = normalizeAnimeTitle(av1?.title);
+    const av1Slug = av1?.slug?.replace("-tv", "");
+    if (
+        av1Slug === anilistObj?.slug
+        || av1Slug === slugify(englishTitle)
+        || av1Title === englishTitle
+        || av1Title === romajiTitle
+        || englishTitle.includes(anilistObj?.title?.english)
+        || romajiTitle.includes(av1Title)
+      ) {
       return {
         site: "AnimeAV1",
         url: av1?.url,
@@ -169,4 +200,19 @@ export const vueDatePickerAttrs = {
 export const getAnimeThemes = async (malId: number) => {
   const data = await $fetch<AnimeThemes>(`/api/anime/${malId}/themes`).catch(() => null);
   return data;
+};
+
+export const animeav1TypeFromFormat = (format?: Anime["format"]): Animeav1Media["type"][] => {
+  switch (format) {
+    case "TV":
+    case "ONA":
+    case "OVA":
+      return ["TV Anime", "ONA", "OVA"];
+    case "MOVIE":
+      return ["Película"];
+    case "SPECIAL":
+      return ["Especial"];
+    default:
+      return [];
+  }
 };

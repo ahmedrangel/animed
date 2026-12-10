@@ -126,7 +126,7 @@ declare global {
     description: string;
     season: "WINTER" | "SPRING" | "SUMMER" | "FALL";
     seasonYear: number;
-    format?: string;
+    format?: "TV" | "TV_SHORT" | "MOVIE" | "SPECIAL" | "OVA" | "ONA" | "MUSIC" | "MANGA" | "NOVEL" | "ONE_SHOT";
     status: "FINISHED" | "RELEASING" | "NOT_YET_RELEASED" | "CANCELLED" | "HIATUS";
     episodes?: number;
     duration: number;
@@ -222,7 +222,7 @@ declare global {
     title: string;
     slug: string;
     url: string;
-    type: string;
+    type: "OVA" | "ONA" | "TV Anime" | "Película" | "Especial";
   }
 
   interface GqlFetchBody {
