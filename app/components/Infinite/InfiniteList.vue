@@ -10,9 +10,9 @@ const type = props.type || "search";
 const query = props.query;
 const typeTitle = availablePageTypes.find(t => t.name === type)?.title || null;
 const media = ref<AnimeList["media"]>([]);
-const nexted = ref(false) as Ref<boolean>;
-const count = ref(1) as Ref<number>;
-const lastRow = ref() as Ref<HTMLElement[]>;
+const nexted = ref(false);
+const count = ref<(number)>(1);
+const lastRow = ref<HTMLElement[]>();
 const hasNextPage = ref(false);
 const cat_type = categories.find(c => c.name === category)?.type || null;
 const loading = ref(query ? false : true);
@@ -28,7 +28,7 @@ const getNextMedia = async () => {
 };
 
 const scrollHandler = async () => {
-  if (onScreen(lastRow.value[0]!) && !nexted.value && count.value && hasNextPage.value) {
+  if (lastRow.value?.[0] && onScreen(lastRow.value[0]) && !nexted.value && count.value && hasNextPage.value) {
     await getNextMedia();
   }
 };

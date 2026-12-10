@@ -5,13 +5,13 @@ const props = defineProps<{
 
 const id = props.staffId;
 const nexted = ref(false);
-const count = ref(1) as Ref<number>;
-const lastRow = ref() as Ref<HTMLElement[]>;
+const count = ref(1);
+const lastRow = ref<HTMLElement[]>();
 const hasNextPage = ref(false);
 
 const charactersYears = [] as string[];
-const orderedCharacters = ref({}) as Ref<Record<string, StaffCharacters["edges"]>>;
-const uniqueYears = ref([...new Set(charactersYears)]) as Ref<string[]>;
+const orderedCharacters = ref<Record<string, StaffCharacters["edges"]>>({});
+const uniqueYears = ref([...new Set(charactersYears)]);
 
 const orderItems = (edges: StaffCharacters["edges"]) => {
   for (const y of uniqueYears.value) {
@@ -54,7 +54,7 @@ const getNextMedia = async () => {
 };
 
 const scrollHandler = async () => {
-  if (onScreen(lastRow.value[0]!) && !nexted.value && count.value && hasNextPage.value) {
+  if (lastRow.value?.[0] && onScreen(lastRow.value[0]) && !nexted.value && count.value && hasNextPage.value) {
     await getNextMedia();
   }
 };

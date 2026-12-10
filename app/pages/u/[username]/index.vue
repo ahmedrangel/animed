@@ -41,9 +41,9 @@ const viewMode = ref(0);
 const viewModes = ["Normal", "Edit"];
 const editMode = ref(false);
 
-const nexted = ref(false) as Ref<boolean>;
-const count = ref(1) as Ref<number>;
-const lastRow = ref() as Ref<HTMLElement[]>;
+const nexted = ref(false);
+const count = ref(1);
+const lastRow = ref<HTMLElement[]>();
 const hasNextPage = ref(false);
 
 const watchlistData = ref<WatchlistData>();

@@ -4,9 +4,9 @@ const props = defineProps<{
 }>();
 
 const result = props.data;
-const nexted = ref(false) as Ref<boolean>;
-const count = ref(2) as Ref<number>;
-const lastRow = ref() as Ref<HTMLElement[]>;
+const nexted = ref(false);
+const count = ref(2);
+const lastRow = ref<HTMLElement[]>();
 const hasNextPage = ref(result.characters.pageInfo.hasNextPage);
 
 const languages = [] as string[];
@@ -20,7 +20,7 @@ for (const l of result.characters.edges) {
 const currentLanguage = ref(languages[0] === "Japanese" ? languages[0] : "Japanese");
 
 const scrollHandler = async () => {
-  if (onScreen(lastRow.value[0]!) && !nexted.value && count.value && hasNextPage.value) {
+  if (lastRow.value?.[0] && onScreen(lastRow.value[0]) && !nexted.value && count.value && hasNextPage.value) {
     nexted.value = true;
     const next = await getAnimeCharacters({ id: result.id, page: count.value });
     if (!next) return;
