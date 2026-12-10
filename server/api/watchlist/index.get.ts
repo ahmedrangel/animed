@@ -33,7 +33,7 @@ export default defineEventHandler(async (event): Promise<Watchlist[]> => {
   if (!watchList) {
     throw createError({
       status: 404,
-      message: `Watchlist not found: ${userId}`,
+      message: `Watchlist not found: ${userId}`
     });
   }
   return watchList;
